@@ -1,12 +1,20 @@
 # Housing Navigator
 
-Housing Navigator helps an Allegheny County housing project lead check a proposed project against bounded public evidence, see what remains unknown, and leave with prioritized questions for the right reviewers. It is a decision support prototype for the AI for Housing Hackathon's Development Feasibility Navigator track. It does not grant permission, establish financial feasibility, or calculate an approval probability.
+[Open the public app](https://ai-housing-navigator.vercel.app) · [Follow the tested one-home example](docs/one-home-demo.md)
 
-**Public app:** https://ai-housing-navigator.vercel.app
+Housing Navigator helps housing teams in Allegheny County check a proposal against public records and decide which questions to take to reviewers.
 
-**Public code:** https://github.com/het-sheth/ai-housing-navigator
+## Try one detached home in Pittsburgh
 
-**Demo video:** Pending public recording. The hackathon submission requires a 3 to 5 minute video of the working tool with functional and mocked parts identified. Team and member details, affiliations, and attestations belong in the submission form.
+1. Open **Assess a property**, search for Tweed Street parcel `0042J00243000000`, and confirm the County record and boundary.
+2. Describe the proposed work as “Build one detached home on this parcel, with ground work for the new building.” Choose **New construction**, one home, **Detached / standalone**, and **Yes** for ground disturbance. Keep other details marked unknown.
+3. Run the checks, open **Development requirements**, and export the brief with sources and next steps.
+
+In the [September 27, 2026 production test](docs/one-home-demo.md), the County recorded **3,000 sq ft** of land against a **1,200 sq ft** base minimum in Pittsburgh’s R1D-H district. The test also verified export and draft recovery. Live records can change.
+
+That comparison answers one question about recorded area. A project team still needs surveyed dimensions, a design review and utility confirmation. Permit approval and financial feasibility remain open.
+
+## Ways to use the app
 
 The deployed app is the merged [PR #25](https://github.com/het-sheth/ai-housing-navigator/pull/25) build. Its Home page offers three paths:
 
@@ -22,7 +30,11 @@ The deployed build has public guest access, device drafts, owner-scoped cloud sn
 
 Results show sources, dates when known, named check statuses, missing evidence, and next actions. Narrow individual 0/2 or 2/2 scores appear only where a defined zoning-use or FEMA map rule has enough evidence. There is no combined Development Ease Score. Other zoning requirements, site conditions, review process, infrastructure capacity, and financial feasibility remain unscored. A record lookup, map intersection, or AI classification is not a full feasibility assessment. See [assessment metrics](docs/assessment-metrics.md) and the [demo runbook](docs/video-demo-runbook.md).
 
-**One-home evidence:** The deployed application includes Development requirements for one new detached home on a parcel wholly mapped Pittsburgh R1D-L or R1D-H. It compares exact-parcel County recorded lot area to curated base minimums of 3,000 and 1,200 square feet, respectively, and lists published dimensional references and review/utility next steps. The comparison is arithmetic on recorded area, not a surveyed-dimension, exception, utility-capacity, or zoning-compliance determination. This addition uses the existing assessment flow. A real production browser rehearsal verified Tweed parcel `0042J00243000000`, its recorded 3,000 sq ft versus the R1D-H base minimum of 1,200 sq ft, export and draft recovery. See the [tested example](docs/one-home-demo.md) and [source coverage](docs/source-coverage.md).
+For one new detached home on a parcel wholly mapped R1D-L or R1D-H in Pittsburgh, the app compares recorded area with the district’s base minimum of 3,000 or 1,200 square feet, respectively. It lists published dimensional references and next steps for review. Lot exceptions and zoning compliance remain unverified. See [source coverage](docs/source-coverage.md).
+
+## Hackathon submission
+
+Housing Navigator is a prototype for the AI for Housing Hackathon’s Development Feasibility Navigator track. [Public code](https://github.com/het-sheth/ai-housing-navigator) is available. The 3 to 5 minute demo video is pending. It must identify working and mocked features. Team details, affiliations, and attestations belong in the submission form.
 
 ## Run locally
 
